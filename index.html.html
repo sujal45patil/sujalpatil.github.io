@@ -1,0 +1,571 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Sujal Patil | Data Analyst Portfolio</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+
+:root{
+--bg:#050816;
+--card:#0f172a;
+--accent:#00ff88;
+--accent2:#00b4d8;
+--text:#ffffff;
+--muted:#94a3b8;
+}
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Inter',sans-serif;
+scroll-behavior:smooth;
+}
+
+body{
+background:var(--bg);
+color:white;
+overflow-x:hidden;
+}
+
+/* Animated Background */
+
+.blob{
+position:fixed;
+border-radius:50%;
+filter:blur(180px);
+opacity:.15;
+z-index:-1;
+animation:float 12s infinite ease-in-out;
+}
+
+.blob1{
+width:500px;
+height:500px;
+background:#00ff88;
+top:-100px;
+right:-100px;
+}
+
+.blob2{
+width:400px;
+height:400px;
+background:#00b4d8;
+left:-100px;
+bottom:-100px;
+animation-delay:2s;
+}
+
+@keyframes float{
+50%{
+transform:translateY(40px);
+}
+}
+
+/* Navbar */
+
+nav{
+position:fixed;
+width:100%;
+top:0;
+padding:20px 8%;
+display:flex;
+justify-content:space-between;
+align-items:center;
+backdrop-filter:blur(20px);
+background:rgba(5,8,22,.75);
+border-bottom:1px solid rgba(255,255,255,.06);
+z-index:1000;
+}
+
+.logo{
+font-weight:800;
+font-size:22px;
+}
+
+.logo span{
+color:var(--accent);
+}
+
+nav ul{
+display:flex;
+gap:30px;
+list-style:none;
+}
+
+nav a{
+text-decoration:none;
+color:white;
+font-weight:500;
+}
+
+/* Hero */
+
+.hero{
+min-height:100vh;
+display:flex;
+justify-content:space-between;
+align-items:center;
+padding:0 8%;
+}
+
+.hero-content{
+max-width:700px;
+}
+
+.badge{
+display:inline-block;
+padding:10px 18px;
+border:1px solid rgba(255,255,255,.1);
+background:rgba(255,255,255,.05);
+border-radius:50px;
+margin-bottom:25px;
+color:var(--accent);
+}
+
+.hero h1{
+font-size:78px;
+font-weight:800;
+line-height:1;
+margin-bottom:25px;
+}
+
+.gradient{
+background:linear-gradient(
+90deg,
+#00ff88,
+#00b4d8
+);
+-webkit-background-clip:text;
+-webkit-text-fill-color:transparent;
+}
+
+.hero p{
+font-size:20px;
+color:var(--muted);
+max-width:650px;
+line-height:1.8;
+}
+
+.buttons{
+margin-top:40px;
+display:flex;
+gap:20px;
+flex-wrap:wrap;
+}
+
+.btn-primary{
+padding:16px 30px;
+background:linear-gradient(
+90deg,
+#00ff88,
+#00b4d8
+);
+color:black;
+font-weight:700;
+border-radius:14px;
+text-decoration:none;
+}
+
+.btn-secondary{
+padding:16px 30px;
+border:1px solid rgba(255,255,255,.1);
+border-radius:14px;
+text-decoration:none;
+color:white;
+}
+
+/* Floating Stats */
+
+.stats{
+display:flex;
+flex-direction:column;
+gap:20px;
+}
+
+.stat{
+background:rgba(255,255,255,.05);
+backdrop-filter:blur(20px);
+border:1px solid rgba(255,255,255,.08);
+padding:25px;
+border-radius:20px;
+width:240px;
+}
+
+.stat h3{
+font-size:34px;
+color:var(--accent);
+}
+
+/* Sections */
+
+section{
+padding:120px 8%;
+}
+
+.section-title{
+font-size:48px;
+margin-bottom:50px;
+}
+
+.section-title span{
+color:var(--accent);
+}
+
+/* About */
+
+.about-grid{
+display:grid;
+grid-template-columns:1fr 1fr;
+gap:40px;
+}
+
+.glass{
+background:rgba(255,255,255,.05);
+backdrop-filter:blur(20px);
+padding:35px;
+border-radius:24px;
+border:1px solid rgba(255,255,255,.08);
+}
+
+/* Skills */
+
+.skills{
+display:flex;
+flex-wrap:wrap;
+gap:16px;
+}
+
+.skill{
+padding:12px 20px;
+background:#0f172a;
+border-radius:999px;
+border:1px solid rgba(255,255,255,.06);
+}
+
+/* Projects */
+
+.projects{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(350px,1fr));
+gap:30px;
+}
+
+.project{
+background:rgba(255,255,255,.05);
+backdrop-filter:blur(20px);
+border-radius:24px;
+overflow:hidden;
+border:1px solid rgba(255,255,255,.08);
+transition:.3s;
+}
+
+.project:hover{
+transform:translateY(-10px);
+}
+
+.project-image{
+height:220px;
+background:linear-gradient(
+135deg,
+#00ff88,
+#00b4d8
+);
+display:flex;
+justify-content:center;
+align-items:center;
+font-size:22px;
+font-weight:700;
+color:black;
+}
+
+.project-content{
+padding:25px;
+}
+
+.project-content h3{
+margin-bottom:15px;
+}
+
+.project-content p{
+color:var(--muted);
+line-height:1.8;
+}
+
+/* Contact */
+
+.contact{
+text-align:center;
+}
+
+.contact-links{
+display:flex;
+justify-content:center;
+gap:20px;
+flex-wrap:wrap;
+margin-top:30px;
+}
+
+.contact-links a{
+padding:16px 30px;
+background:rgba(255,255,255,.05);
+text-decoration:none;
+color:white;
+border-radius:14px;
+}
+
+/* Footer */
+
+footer{
+text-align:center;
+padding:40px;
+color:var(--muted);
+border-top:1px solid rgba(255,255,255,.06);
+}
+
+@media(max-width:900px){
+
+.hero{
+flex-direction:column;
+justify-content:center;
+gap:40px;
+text-align:center;
+}
+
+.hero h1{
+font-size:52px;
+}
+
+.about-grid{
+grid-template-columns:1fr;
+}
+
+.stats{
+flex-direction:row;
+flex-wrap:wrap;
+justify-content:center;
+}
+
+.stat{
+width:180px;
+}
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="blob blob1"></div>
+<div class="blob blob2"></div>
+
+<nav>
+<div class="logo">Sujal<span>.</span></div>
+
+<ul>
+<li><a href="#about">About</a></li>
+<li><a href="#skills">Skills</a></li>
+<li><a href="#projects">Projects</a></li>
+<li><a href="#contact">Contact</a></li>
+</ul>
+</nav>
+
+<section class="hero">
+
+<div class="hero-content">
+
+<div class="badge">
+DATA ANALYST • POWER BI • PYTHON • SQL
+</div>
+
+<h1>
+Turning
+<span class="gradient">Data</span>
+Into Actionable Insights
+</h1>
+
+<p>
+Computer Science Engineering student and Data Science Intern
+specializing in Data Analytics, Business Intelligence,
+Power BI Dashboards, SQL Analysis, and Python-based insights.
+</p>
+
+<div class="buttons">
+
+<a href="#projects" class="btn-primary">
+Explore Projects
+</a>
+
+<a href="https://github.com/sujal45patil" class="btn-secondary">
+GitHub →
+</a>
+
+</div>
+
+</div>
+
+<div class="stats">
+
+<div class="stat">
+<h3>5+</h3>
+<p>Analytics Projects</p>
+</div>
+
+<div class="stat">
+<h3>952</h3>
+<p>Tracks Analyzed</p>
+</div>
+
+<div class="stat">
+<h3>8.42</h3>
+<p>CGPA</p>
+</div>
+
+</div>
+
+</section>
+
+<section id="about">
+
+<h2 class="section-title">
+About <span>Me</span>
+</h2>
+
+<div class="about-grid">
+
+<div class="glass">
+<h3>Who I Am</h3>
+<br>
+<p>
+Motivated aspiring Data Analyst with hands-on experience in
+Python, SQL, Excel, Tableau, and Power BI.
+Passionate about transforming raw datasets into meaningful
+business insights.
+</p>
+</div>
+
+<div class="glass">
+<h3>Current Role</h3>
+<br>
+<p>
+Data Science Intern at Codenera, Pune, working on
+data cleaning, analytics, dashboard design,
+visualization and reporting solutions.
+</p>
+</div>
+
+</div>
+
+</section>
+
+<section id="skills">
+
+<h2 class="section-title">
+Technical <span>Skills</span>
+</h2>
+
+<div class="skills">
+
+<div class="skill">Python</div>
+<div class="skill">SQL</div>
+<div class="skill">Power BI</div>
+<div class="skill">Excel</div>
+<div class="skill">Tableau</div>
+<div class="skill">Pandas</div>
+<div class="skill">NumPy</div>
+<div class="skill">MySQL</div>
+<div class="skill">EDA</div>
+<div class="skill">Git</div>
+<div class="skill">GitHub</div>
+
+</div>
+
+</section>
+
+<section id="projects">
+
+<h2 class="section-title">
+Featured <span>Projects</span>
+</h2>
+
+<div class="projects">
+
+<div class="project">
+<div class="project-image">Spotify Analytics</div>
+<div class="project-content">
+<h3>Spotify Music Analytics Dashboard</h3>
+<p>
+Interactive Power BI dashboard built on 952 music tracks,
+showcasing KPIs, stream analysis, artist trends,
+and advanced visual storytelling.
+</p>
+</div>
+</div>
+
+<div class="project">
+<div class="project-image">HR Analytics</div>
+<div class="project-content">
+<h3>HR Analytics Dashboard</h3>
+<p>
+Python, SQL, and Power BI project focused on
+employee insights, workforce analytics, and
+business reporting.
+</p>
+</div>
+</div>
+
+<div class="project">
+<div class="project-image">Student Analysis</div>
+<div class="project-content">
+<h3>Students Performance Analysis</h3>
+<p>
+Educational analytics project exploring academic
+performance patterns using Python and Power BI.
+</p>
+</div>
+</div>
+
+</div>
+
+</section>
+
+<section id="contact" class="contact">
+
+<h2 class="section-title">
+Let's <span>Connect</span>
+</h2>
+
+<p>
+Open to Data Analyst, Business Intelligence,
+and Data Science opportunities.
+</p>
+
+<div class="contact-links">
+
+<a href="mailto:sujal45patil@gmail.com">
+Email
+</a>
+
+<a href="https://github.com/sujal45patil">
+GitHub
+</a>
+
+<a href="https://www.linkedin.com/in/sujal-patil-844947294">
+LinkedIn
+</a>
+
+</div>
+
+</section>
+
+<footer>
+© 2026 Sujal Patil • Data Analyst Portfolio
+</footer>
+
+</body>
+</html>
